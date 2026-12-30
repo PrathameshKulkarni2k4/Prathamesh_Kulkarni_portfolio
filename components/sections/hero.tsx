@@ -24,7 +24,8 @@ export const Hero = () => {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
             </span>
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-              {profile.availability} · {profile.location}
+              {profile.availability}
+              <span className="hidden sm:inline"> · {profile.location}</span>
             </span>
           </span>
         </div>

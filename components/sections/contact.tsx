@@ -29,10 +29,10 @@ export const Contact = () => {
                 .
               </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
-                I&apos;m building software at {profile.currentCompany} in Pune
-                and I&apos;m {profile.availability.toLowerCase()}. If you want
-                to talk about a role, a project or a collaboration, email is the
-                fastest way to reach me — I reply to everything.
+                Currently building software at {profile.currentCompany} in
+                Pune. {profile.availability} — if you want to talk about a
+                role, a project or a collaboration, email is the fastest way to
+                reach me. I reply to everything.
               </p>
             </Reveal>
 
