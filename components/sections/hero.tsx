@@ -1,38 +1,16 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
-import { Marquee } from "@/components/ui/marquee";
-import { Magnetic } from "@/components/ui/magnetic";
-import { profile, proof, techStack } from "@/lib/data";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { profile, proof } from "@/lib/data";
 import { avatar } from "@/lib/avatar";
-
-const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const Hero = () => {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-16"
-    >
-      {/* backdrop */}
-      <div className="pointer-events-none absolute inset-0 bg-grid mask-fade-b opacity-60" />
-      <div
-        className="pointer-events-none absolute left-1/2 top-[-20%] h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-70 blur-[120px]"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(255,255,255,0.07), transparent)",
-        }}
-      />
+    <section id="top" className="relative overflow-hidden pt-16">
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pb-16 pt-20">
-        {/* current role */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="mb-8 flex items-center gap-3"
-        >
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-16 sm:pt-24">
+        <div className="flex items-center gap-3">
           <img
             src={avatar}
             alt="Prathamesh Kulkarni"
@@ -42,105 +20,74 @@ export const Hero = () => {
           />
           <span className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-pulse-dot rounded-full bg-accent" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+              <span className="absolute inline-flex h-full w-full animate-pulse-dot rounded-full bg-emerald-500" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
             </span>
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-              {profile.currentRole} at {profile.currentCompany}
+              {profile.availability} · {profile.location}
             </span>
           </span>
-        </motion.div>
+        </div>
 
-        {/* name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease, delay: 0.05 }}
-          className="max-w-4xl text-balance text-[clamp(2.5rem,8vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-[#ededed]"
-        >
-          {profile.name}
-        </motion.h1>
+        <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-faint">
+          {profile.name} — {profile.currentRole} at {profile.currentCompany}
+        </p>
 
-        {/* role + pitch */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease, delay: 0.15 }}
-          className="mt-6 max-w-2xl"
-        >
-          <p className="text-lg text-muted sm:text-xl">
-            <span className="font-mono text-sm uppercase tracking-wider text-faint">
-              {profile.role}
-            </span>
-            <br />
-            <span className="mt-2 inline-block text-balance text-[#ededed]">
-              I build full-stack products with the MERN stack — and add machine
-              learning{" "}
-              <span className="font-serif italic text-accent">
-                where it earns its place
-              </span>
-              .
-            </span>
-          </p>
-        </motion.div>
+        <h1 className="mt-4 max-w-4xl text-balance text-[clamp(2.4rem,6.5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
+          Full-stack products, with{" "}
+          <span className="font-serif italic text-accent">AI</span> where it
+          earns its place.
+        </h1>
 
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease, delay: 0.25 }}
-          className="mt-10 flex flex-wrap items-center gap-3"
-        >
-          <Magnetic strength={0.2}>
-            <a
-              href={profile.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#ededed] px-5 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:bg-white"
-            >
-              Download resume
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </Magnetic>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          {profile.pitch}
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-ink/90"
+          >
+            Download resume <ArrowUpRight className="h-4 w-4" />
+          </a>
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-[#ededed] transition-colors duration-300 hover:border-white/25 hover:bg-surface"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink transition hover:border-ink"
           >
-            <Mail className="h-4 w-4" />
-            Email me
+            <Mail className="h-4 w-4" /> Email me
           </a>
           <a
-            href="#work"
-            className="group inline-flex items-center gap-2 px-2 py-3 text-sm text-muted transition-colors duration-300 hover:text-[#ededed]"
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-medium text-muted transition hover:text-ink"
           >
-            See selected work
-            <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            GitHub
           </a>
-        </motion.div>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-medium text-muted transition hover:text-ink"
+          >
+            LinkedIn
+          </a>
+        </div>
 
-        {/* proof strip */}
-        <motion.dl
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease, delay: 0.35 }}
-          className="mt-16 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4"
-        >
-          {proof.map((p) => (
-            <div key={p.label} className="bg-ink px-5 py-4">
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-faint">
-                {p.label}
+        <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
+          {proof.map((item) => (
+            <div key={item.label} className="bg-surface px-5 py-4">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                {item.label}
               </dt>
-              <dd className="mt-1.5 text-xl font-medium tracking-tight text-[#ededed]">
-                {p.value}
+              <dd className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+                {item.value}
               </dd>
             </div>
           ))}
-        </motion.dl>
-      </div>
-
-      {/* tech marquee */}
-      <div className="relative z-10 border-t border-line py-4">
-        <Marquee items={techStack} duration={48} />
+        </dl>
       </div>
     </section>
   );
