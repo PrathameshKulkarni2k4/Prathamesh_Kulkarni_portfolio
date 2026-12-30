@@ -61,6 +61,7 @@ export type Project = {
   summary: string;
   outcomes: string[];
   stack: string[];
+  tags: string[];
   live?: string;
   repo?: string;
 };
@@ -69,6 +70,7 @@ export const projects: Project[] = [
   {
     index: "01",
     title: "flakeguard",
+    tags: ["Open source", "Dev tooling"],
     category: "Open source \u00b7 developer tooling",
     year: "2026",
     summary:
@@ -84,6 +86,7 @@ export const projects: Project[] = [
   {
     index: "02",
     title: "CineMatch",
+    tags: ["AI/ML", "Web"],
     category: "Recommender \u00b7 live demo",
     year: "2026",
     summary:
@@ -100,6 +103,7 @@ export const projects: Project[] = [
   {
     index: "03",
     title: "RoomBuddy",
+    tags: ["Full-stack", "Web"],
     category: "Real-time booking platform",
     year: "2025 \u2014 now",
     summary:
@@ -117,6 +121,7 @@ export const projects: Project[] = [
   {
     index: "04",
     title: "TiffinSplit",
+    tags: ["Full-stack", "Web"],
     category: "Full-stack web app",
     year: "2026",
     summary:
@@ -139,6 +144,7 @@ export const projects: Project[] = [
   {
     index: "05",
     title: "Digipanchayat",
+    tags: ["Full-stack", "AI/ML"],
     category: "Applied AI \u00b7 rural governance",
     year: "2025 \u2014 now",
     summary:
@@ -155,6 +161,7 @@ export const projects: Project[] = [
   {
     index: "06",
     title: "Narratia",
+    tags: ["Full-stack", "Web"],
     category: "Collaborative writing",
     year: "2025",
     summary:
@@ -170,6 +177,7 @@ export const projects: Project[] = [
   {
     index: "07",
     title: "MLOps Production Hub",
+    tags: ["AI/ML", "Dev tooling"],
     category: "ML engineering",
     year: "2026",
     summary:
@@ -185,6 +193,7 @@ export const projects: Project[] = [
   {
     index: "08",
     title: "Freefall",
+    tags: ["Open source", "Rust"],
     category: "Open source \u00b7 Windows support",
     year: "2026",
     summary:
@@ -200,6 +209,7 @@ export const projects: Project[] = [
   {
     index: "09",
     title: "Ekagra",
+    tags: ["Mobile"],
     category: "Android app \u00b7 focus timer",
     year: "2025",
     summary:
@@ -214,6 +224,7 @@ export const projects: Project[] = [
   {
     index: "10",
     title: "Rust games",
+    tags: ["Rust", "Games"],
     category: "Personal \u00b7 Bevy engine",
     year: "2026",
     summary:
