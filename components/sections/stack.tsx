@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Reveal } from "@/components/ui/reveal";
@@ -6,37 +5,30 @@ import { skillGroups } from "@/lib/data";
 
 export const Stack = () => {
   return (
-    <section id="stack" className="relative py-24 sm:py-32">
+    <section id="stack" className="py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <SectionLabel index="03">Stack</SectionLabel>
-          <h2 className="mt-6 max-w-2xl text-balance text-3xl font-semibold leading-tight tracking-[-0.02em] text-[#ededed] sm:text-4xl">
-            The tools I reach for.
+          <h2 className="mt-5 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">
+            What I work with.
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-          {skillGroups.map((g, i) => (
-            <Reveal key={g.title} delay={i * 0.06}>
-              <div className="h-full bg-ink p-7">
-                <div className="flex items-baseline justify-between">
-                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-accent">
-                    {g.title}
-                  </h3>
-                  <span className="font-mono text-[11px] text-faint">
-                    {String(g.items.length).padStart(2, "0")}
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((group, i) => (
+            <Reveal key={group.title} delay={Math.min(i, 4) * 0.04}>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+                {group.title}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-muted"
+                  >
+                    {item}
                   </span>
-                </div>
-                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5">
-                  {g.items.map((item) => (
-                    <li
-                      key={item}
-                      className="text-sm text-muted transition-colors duration-300 hover:text-[#ededed]"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                ))}
               </div>
             </Reveal>
           ))}

@@ -15,6 +15,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/prathameshkulkarni2k4/",
   leetcode: "https://leetcode.com/u/PrathameshKulkarni2k4/",
   resume: "/Prathamesh_Kulkarni_Resume.pdf",
+  availability: "Open to full-stack and AI engineering roles",
 };
 
 /** Scannable proof points — the first thing a hiring manager should see. */
@@ -22,7 +23,7 @@ export const proof = [
   { value: "8.74", label: "CGPA" },
   { value: "2025", label: "GATE qualified" },
   { value: "200+", label: "LeetCode solved" },
-  { value: "7", label: "projects shipped" },
+  { value: "10", label: "projects shipped" },
 ];
 
 export const techStack = [
@@ -105,8 +106,9 @@ export const projects: Project[] = [
       "A PG room-booking platform for students and owners, with live availability and separate role-based access for the two sides of the marketplace.",
     outcomes: [
       "Real-time room availability pushed over Socket.IO",
-      "JWT auth with role-based access, plus a Cloudinary image pipeline",
-      "React 19 and Vite on the front end, Node 20 and Express behind it",
+      "JWT auth with role-based access, rate limits and a booking state machine",
+      "Razorpay webhook with HMAC check; Cloudinary image pipeline",
+      "Redesigned UI on design tokens, lazy routes and WebP images",
     ],
     stack: ["React 19", "Vite", "Express", "MongoDB", "Socket.IO", "JWT"],
     live: "https://roombuddyforstudent.vercel.app/",
@@ -179,6 +181,50 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "uv", "pytest", "ruff", "Make"],
     repo: "https://github.com/PrathameshKulkarni2k4/mlops-production-hub",
+  },
+  {
+    index: "08",
+    title: "Freefall",
+    category: "Open source \u00b7 Windows support",
+    year: "2026",
+    summary:
+      "Contributing the Windows side of an open-source voice + screen agent: it types into the right window, by name, without stealing your focus.",
+    outcomes: [
+      "UI Automation path that types into a background window and reads the value back to verify it",
+      "Occlusion measurements (0/9 vs 9/9 runs) that produced the off-target-window rule",
+      "PR reviews, benchmarks and CLI fixes across the Windows client",
+    ],
+    stack: ["Rust", "Windows UI Automation", "Python", "GitHub"],
+    repo: "https://github.com/PrathameshKulkarni2k4/freefall",
+  },
+  {
+    index: "09",
+    title: "Ekagra",
+    category: "Android app \u00b7 focus timer",
+    year: "2025",
+    summary:
+      "Ekagra (\u090f\u0915\u093e\u0917\u094d\u0930) \u2014 one-pointed focus. A focus timer for Android with real app blocking, not a countdown you can ignore.",
+    outcomes: [
+      "Flutter UI over a native Kotlin blocking engine",
+      "Blocked apps stay blocked while a session runs",
+      "Private build \u2014 Android only",
+    ],
+    stack: ["Flutter", "Kotlin", "Android"],
+  },
+  {
+    index: "10",
+    title: "Rust games",
+    category: "Personal \u00b7 Bevy engine",
+    year: "2026",
+    summary:
+      "Two games written in Rust on the Bevy engine: Lamplighter, a roguelike against shadows, and Wanderer, a GTA-like city rebuilt as the Lohagad fort.",
+    outcomes: [
+      "Lamplighter: seeded 9-room cellars, fog of war, lamps and relic weight",
+      "Wanderer: generated city, drivable car, police chases, minimap and shards",
+      "Plugin-per-feature structure with a shared GameSet ordering enum",
+    ],
+    stack: ["Rust", "Bevy"],
+    repo: "https://github.com/PrathameshKulkarni2k4/rust-games",
   },
 ];
 
@@ -313,8 +359,8 @@ export const beyond = [
 
 export const navItems = [
   { name: "Work", href: "#work" },
-  { name: "About", href: "#about" },
-  { name: "Stack", href: "#stack" },
   { name: "Experience", href: "#experience" },
+  { name: "Stack", href: "#stack" },
+  { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
