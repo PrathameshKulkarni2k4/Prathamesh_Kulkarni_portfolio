@@ -1,10 +1,26 @@
-import React from "react";
+"use client";
+import React, { useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Reveal } from "@/components/ui/reveal";
 import { projects } from "@/lib/data";
 
+const ALL = "All";
+
 export const Work = () => {
+  const tags = useMemo(() => {
+    const set = new Set<string>();
+    projects.forEach((p) => p.tags.forEach((t) => set.add(t)));
+    return [ALL, ...Array.from(set)];
+  }, []);
+
+  const [active, setActive] = useState(ALL);
+
+  const shown =
+    active === ALL
+      ? projects
+      : projects.filter((p) => p.tags.includes(active));
+
   return (
     <section id="work" className="py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -19,8 +35,36 @@ export const Work = () => {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {projects.map((p, i) => (
+        <div
+          role="group"
+          aria-label="Filter projects by tag"
+          className="mt-8 flex flex-wrap items-center gap-2"
+        >
+          {tags.map((tag) => {
+            const isActive = active === tag;
+            return (
+              <button
+                key={tag}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActive(tag)}
+                className={`rounded-full border px-3.5 py-1.5 text-sm transition ${
+                  isActive
+                    ? "border-ink bg-ink text-white"
+                    : "border-line bg-surface text-muted hover:border-ink hover:text-ink"
+                }`}
+              >
+                {tag}
+              </button>
+            );
+          })}
+          <span className="ml-auto font-mono text-xs text-faint">
+            {shown.length} {shown.length === 1 ? "project" : "projects"}
+          </span>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {shown.map((p, i) => (
             <Reveal key={p.title} delay={Math.min(i, 4) * 0.05}>
               <article className="flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition hover:border-ink/30">
                 <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
